@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Book</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="navbar">
+    <h2>Book Management</h2>
+</div>
+
+<div class="container">
+    <h2>Add New Book</h2>
+
+    <form id="bookForm">
+        <label>Title</label>
+        <input type="text" id="title" required>
+
+        <label>Author</label>
+        <input type="text" id="author" required>
+
+        <label>Published Year</label>
+        <input type="number" id="publishedyear" required>
+
+        <label>Price</label>
+        <input type="number" id="price" required>
+
+        <button type="submit">Add Book</button>
+    </form>
+</div>
+
+<script>
+    document.getElementById("bookForm").addEventListener("submit", function(e){
+        e.preventDefault();   // stop page reload
+
+        const book = {
+            title: document.getElementById("title").value,
+            author: document.getElementById("author").value,
+            publishedyear: document.getElementById("publishedyear").value,
+            price: document.getElementById("price").value
+        };
+
+        fetch("http://localhost:8090/books/createBook", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(book)
+        })
+        .then(res => res.json())
+        .then(data => {
+            alert("Book Added Successfully!");
+            console.log(data);
+        })
+        .catch(err => console.log(err));
+    });
+</script>
+
+</body>
+</html>
